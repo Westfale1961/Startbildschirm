@@ -5,545 +5,192 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>TSV Simmozheim – Startseite</title>
-
-<!--
-  ============================================================
-  ANLEITUNG (kann gelöscht werden)
-
-  Diese Seite wird per iFrame in die Startseite der Vereinshomepage eingebunden.
-  Oben stehen fünf Kacheln (Abteilungen, Aktuelles, Termine, Kontakt, Mitglied werden),
-  darunter erscheint der Inhalt der gewählten Kachel.
-  Bei "Abteilungen": Abteilung wählen -> Gruppe wählen -> Informationen zur Gruppe.
-
-  Das Vereinslogo kommt aus dem Kopfbereich der Homepage (nicht aus dieser Seite).
-
-  Alles, was ihr pflegt, steht im Skript ganz unten:
-    1. EINSTELLUNGEN   Adresse der Homepage, Kalender-Adresse, Kontaktdaten
-    2. NEWS            die Meldungen unter "Aktuelles"
-    3. ABTEILUNGEN     Abteilungen, Gruppen und deren Infos
-       Zu jeder Gruppe gehört der Link zur bestehenden Seite auf der Homepage.
-       Zusätzlich kann eine Kurzinfo eingetragen werden, die dann direkt
-       unter der Gruppe angezeigt wird (Beispiel im Skript).
-
-  Farben: unten im :root-Block (--farbe-...).
-  Die Seite braucht keine externen Dateien, Schriften oder Skripte (datenschutzfreundlich).
-  ============================================================
--->
-
+<base target="_top">
 <style>
-:root{
-  --farbe-primaer:#4460af;        /* Hauptfarbe (Blau der Homepage) */
-  --farbe-primaer-dunkel:#2a3b78;
-  --farbe-primaer-hell:#e9edf8;
-  --farbe-akzent:#d43888;         /* Akzent (Pink der Homepage) */
-  --farbe-text:#1c2433;
-  --farbe-text-hell:#566074;
-  --farbe-flaeche:#f3f5fa;        /* Hintergrund (passt zur Homepage-Gestaltung) */
-  --farbe-karte:#ffffff;
-  --farbe-linie:#dde3ee;
-  --radius:16px;
-  --schatten:0 6px 24px rgba(42,59,120,.10);
+.tsv-sh{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2937;line-height:1.5;max-width:1000px}
+.tsv-sh h2{color:#1f2937;font-size:1.8em;line-height:1.2;margin:0 0 .25em}
+.tsv-sh p{margin:.3em 0 1em}
+.tsv-sh .tsv-sub{color:#4b5563;font-size:1.05em;margin:0 0 1.3em}
+.tsv-sh a{color:#2f4687;font-weight:bold}
+.tsv-sh a:focus{outline:3px solid #1f2937;outline-offset:2px}
+.tsv-sh fieldset{border:0;margin:0;padding:0;min-width:0}
+.tsv-sh .tsv-vh,.tsv-sh .tsv-r{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);opacity:0}
+.tsv-sh a.tsv-vorstand{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px;padding:16px 20px;background:#ffffff;color:#1f2937;border:1px solid #c3cde6;border-left:6px solid #4460af;border-radius:14px;box-shadow:0 2px 8px rgba(68,96,175,.08);text-decoration:none;font-weight:normal}
+.tsv-sh a.tsv-vorstand:hover{background:#f3f6fc;border-color:#4460af}
+.tsv-sh a.tsv-vorstand:focus{outline:3px solid #1f2937;outline-offset:2px}
+.tsv-sh a.tsv-vorstand strong{display:block;font-size:1.25em}
+.tsv-sh a.tsv-vorstand .tsv-t{display:block;color:#4b5563;font-size:.95em}
+.tsv-sh a.tsv-vorstand .tsv-pf{color:#4460af;font-weight:bold;font-size:1.3em;flex:none}
+.tsv-sh .tsv-tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.tsv-sh .tsv-tiles label{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:92px;padding:12px 8px;background:#ffffff;color:#1f2937;border:1px solid #c3cde6;border-radius:14px;box-shadow:0 2px 8px rgba(68,96,175,.08);cursor:pointer;font-weight:bold;font-size:1.02em}
+.tsv-sh .tsv-tiles label:hover{background:#f3f6fc}
+.tsv-sh .tsv-ico{display:none;width:28px;height:28px;margin:0 auto 8px;background:#4460af}
+@supports ((-webkit-mask-image:url(x)) or (mask-image:url(x))){.tsv-sh .tsv-ico{display:block}}
+.tsv-sh .tsv-i1{-webkit-mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADj0lEQVR4AeyZu4oUQRiFB28oJgaKgZkGGogGCmriBQUNxMhUxFcQwUAUBDFQfAVfQBFEjARRNPGKGIqKvoKCgffv9G5119Z2dU3PTv27O1PLf7qru0/VqT5dU9td/4rBlP8VA6Z8AAzKCCgjYHgHjkG9AG6Dx+BJAuKIqzqqC71XqI7qqg21lUVvmJ/Aerp9HzwCN8E5cAQcSkAccVVHde/AV1vsOkMcM72UAdvo6htwCiw0TtPAa7AVxMJar3MSXEUv74HtYFyxg4bUptqmOCd0Ttes9CrxrhFwFcYuMO7YTYNXQBjWepV+zIDVXD0P2uIbJ5+BpwmIIy60eaHJTU/cXbDWc7rRn8A+GGtBGOr4Bk4eBIcTEEfci/DCWMeJvcCFtZ7TjRqgm6tJs4WX7G+Bf2DYEPcG5PcgDF/DLzteTj2nETVgZ81oCl+bYu/Sh5YamgvcaWs9pxs1YGXNyFfwNfxyLsVWjdgkmKsTi95u2IFiQOjItB2XETBtTzy83zICQkem7Tg2Av6M2Qi9EYZN+hp+OeSNcpzSq9uMGfC5ZjSFzU2xd2lLS41P3jlrvVo6ZsC7mtEU9lPcA/rGASroY4fdnHjrHVnr1dJ9DFhDrRdAn8Gp9Tl3Xdzn1Gl7DU0ZkFOPLs1EzAB9vGhdbobVbHUj+sxNrQe66+K2adylyS/AhbWe041+DIlwhs1HMO5Qm2dbGrXWq7rQ9nSqC2y+gxNAC5nsxhKvaOU4+AHCsNar9LsMEEEztSaxyxz8AqPGTypeAppI22Z8LlVhrdf5E6h6xOY3uAY2Ai2Pa1VIiQpNcF0QR9yT1NsEroO/IBWmeqkR4HdWC5wPOKF1waPstYzVBXHEfQhXddn1CtVZsF5KsY8BqbaW5fU+Bpjk6jwXTfSGMcA0V4cBpnopA6xzddZ6nf8FlLmxzNVZ6zHYBp0GWOfqrPU6DbDO1VnrVTevTWwO0OdryQ3KIQ85c3V6ofKkqmJOvUpAm9gIsM7VWevp3ivEDNB3f0XIuPE1/HIuyVaNmAG5OrHk2i0GLLlHYtyhMgKMDc8u11egjIC+jk0aPzYCrHN11nr1c4wZ0LZyW3KD2FZyg5igpXCX+0vtxS25QUwLo+QGQ0c4LrlBTLDMRSLXvSYognWuzlqvc1FUBgimuToETfVi7wH0Y16Y5Oo8VRO9PgZ4fZucYjFgcp7laHey7EfAaLfd1PoPAAD//9U0JXQAAAAGSURBVAMAD4mUkOXHh20AAAAASUVORK5CYII=) center/contain no-repeat;mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADj0lEQVR4AeyZu4oUQRiFB28oJgaKgZkGGogGCmriBQUNxMhUxFcQwUAUBDFQfAVfQBFEjARRNPGKGIqKvoKCgffv9G5119Z2dU3PTv27O1PLf7qru0/VqT5dU9td/4rBlP8VA6Z8AAzKCCgjYHgHjkG9AG6Dx+BJAuKIqzqqC71XqI7qqg21lUVvmJ/Aerp9HzwCN8E5cAQcSkAccVVHde/AV1vsOkMcM72UAdvo6htwCiw0TtPAa7AVxMJar3MSXEUv74HtYFyxg4bUptqmOCd0Ttes9CrxrhFwFcYuMO7YTYNXQBjWepV+zIDVXD0P2uIbJ5+BpwmIIy60eaHJTU/cXbDWc7rRn8A+GGtBGOr4Bk4eBIcTEEfci/DCWMeJvcCFtZ7TjRqgm6tJs4WX7G+Bf2DYEPcG5PcgDF/DLzteTj2nETVgZ81oCl+bYu/Sh5YamgvcaWs9pxs1YGXNyFfwNfxyLsVWjdgkmKsTi95u2IFiQOjItB2XETBtTzy83zICQkem7Tg2Av6M2Qi9EYZN+hp+OeSNcpzSq9uMGfC5ZjSFzU2xd2lLS41P3jlrvVo6ZsC7mtEU9lPcA/rGASroY4fdnHjrHVnr1dJ9DFhDrRdAn8Gp9Tl3Xdzn1Gl7DU0ZkFOPLs1EzAB9vGhdbobVbHUj+sxNrQe66+K2adylyS/AhbWe041+DIlwhs1HMO5Qm2dbGrXWq7rQ9nSqC2y+gxNAC5nsxhKvaOU4+AHCsNar9LsMEEEztSaxyxz8AqPGTypeAppI22Z8LlVhrdf5E6h6xOY3uAY2Ai2Pa1VIiQpNcF0QR9yT1NsEroO/IBWmeqkR4HdWC5wPOKF1waPstYzVBXHEfQhXddn1CtVZsF5KsY8BqbaW5fU+Bpjk6jwXTfSGMcA0V4cBpnopA6xzddZ6nf8FlLmxzNVZ6zHYBp0GWOfqrPU6DbDO1VnrVTevTWwO0OdryQ3KIQ85c3V6ofKkqmJOvUpAm9gIsM7VWevp3ivEDNB3f0XIuPE1/HIuyVaNmAG5OrHk2i0GLLlHYtyhMgKMDc8u11egjIC+jk0aPzYCrHN11nr1c4wZ0LZyW3KD2FZyg5igpXCX+0vtxS25QUwLo+QGQ0c4LrlBTLDMRSLXvSYognWuzlqvc1FUBgimuToETfVi7wH0Y16Y5Oo8VRO9PgZ4fZucYjFgcp7laHey7EfAaLfd1PoPAAD//9U0JXQAAAAGSURBVAMAD4mUkOXHh20AAAAASUVORK5CYII=) center/contain no-repeat}
+.tsv-sh .tsv-i2{-webkit-mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEnklEQVR4AeybSagdRRSGoyKIIrpQnAdwJerCARXFGV0oijiAiOAEgksFFd0byLwLZJGEkEUIGSADBBIykoQQMi1CyCIQMocsMpAJQqbv4xFIV/rdru57Xqdfch/nv6eruus/5/637u2q6np3jrnN/wYC3OYdYMygBwx6QH8KvEvz/8AMsBysaQnGmk6sf8E7oLE1+QrcRbTfwTGwFvwPfgYfg/dagrF+IdZYsA4cBb8Bc8PlW10B7oN6BZgKHgZdsUdIZBowN3PkMM/qCHAvlH7iH+C7aua2iuTMFVdtdQSYDd2roOv2OgnOAlmWK4Df8a8qGLdy3h7SBoxFuGHtG878ACotRwC7kz82ZWT7qfwO+L17Df9+SzCWMb8nnjngbrBx1NwDelqOAKr5aAmLPzjPUD8XnANtmzHnENQcVuJTe5yKr0FPyxHg8xKGs9T9BLpiP5LIGZDaZ2lFWs4R4JW0EeV54DDoih0ikYUgtbLcC9fkCPBUocVQYduQ69RrWU5+DQpJpoUcAe5OG1F25IXrlB0pyeb+krpCVY4AhQa3WmEkBHgAkZwkRd8S5ZQb+jiLFmASqZ0EDoZW4yMhp9ze36GOsUgBHJz8GZNWT5a/OfsSCLFIAZyRhSSVQfJExjVZl0QKsJOIl8FI2yUCGAvXv0UKsI90nDBtx18B0San3MY4GEUeKYA5LeLF0Ze8d3AcCTnlXgxvmEkaRjYaiQYCjMZPLTLnQQ+IVBMuFycm412YjH5GIKfcxiBEjEX2gAdJaQf4A7g6G/2MQE65t8AfNieIFOANElME3IjaQ7B7O8RVW9UVkQI4UKmKF3U+LO8wIt6ZXfMEfqTNR3LGCokTKcBxMnoZTAFOg52+RkJOuX3wcYoYIRYpgAk5H3BK/CGF6AUROeU2BvQxFi1ATFYtsgwEaFHsToYa9IDgj+VL+HxA4cqQ44I6sI1tv4CjNYvsAY7RfTzlrdCFkLpvwja2lePJuo2bXh8pwIsk4ZvA9WXu83mhL4YajSMFOF0jbtWlkVw9Y0UKsIlIVTs3uKTSNnLFZtCKRQpwgYzfBI4Anbo2gW19BHYRnlYsUgATNnHH/00XQ2zrur9crSBagFaS7hWk7rkcAdwOk/KW7RlKr2m7XJZT2baZQl45Ajj/LjSi4P0a1ykry6lyI0eOAI7O0nfq46mwB5QpeYPyY7T5FqRWlnvhmhwBlhZaDBVclJw5dNiJV3exum8wTWZJWpGWcwSYTyM3JuAK5o5tl6aeLdS2W3iOcObwET41c16QVqblHAH8IXE9Pm1r2b3Dezlwm9oGfNPbX912xjLmHmKaA+4GG0/NedDTcgSQwG0p6z0YBm5He4tz0c8ChuMzljEJWWrm6nad0pPXV+YK4CjvUxo6TMV12nzz5mrOlYnmCiCRE5S3OZgIump2e/+FxlyzcqwjwDXCvzhwuroM3xXz1/55kvkH1LImAhhgFy92s6fxBvWW6O5xx/JtwFj+o5Y7xlw8cRVpN7nUtqYCXAt0gAO7nf/A9AnHzubagLF+Jd4E4N0A18z6FaBZ1A61GgjQoQ/jpqQy6ntAv6pdBQAA//+uVQ3ZAAAABklEQVQDAJUfTZCeXjy5AAAAAElFTkSuQmCC) center/contain no-repeat;mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEnklEQVR4AeybSagdRRSGoyKIIrpQnAdwJerCARXFGV0oijiAiOAEgksFFd0byLwLZJGEkEUIGSADBBIykoQQMi1CyCIQMocsMpAJQqbv4xFIV/rdru57Xqdfch/nv6eruus/5/637u2q6np3jrnN/wYC3OYdYMygBwx6QH8KvEvz/8AMsBysaQnGmk6sf8E7oLE1+QrcRbTfwTGwFvwPfgYfg/dagrF+IdZYsA4cBb8Bc8PlW10B7oN6BZgKHgZdsUdIZBowN3PkMM/qCHAvlH7iH+C7aua2iuTMFVdtdQSYDd2roOv2OgnOAlmWK4Df8a8qGLdy3h7SBoxFuGHtG878ACotRwC7kz82ZWT7qfwO+L17Df9+SzCWMb8nnjngbrBx1NwDelqOAKr5aAmLPzjPUD8XnANtmzHnENQcVuJTe5yKr0FPyxHg8xKGs9T9BLpiP5LIGZDaZ2lFWs4R4JW0EeV54DDoih0ikYUgtbLcC9fkCPBUocVQYduQ69RrWU5+DQpJpoUcAe5OG1F25IXrlB0pyeb+krpCVY4AhQa3WmEkBHgAkZwkRd8S5ZQb+jiLFmASqZ0EDoZW4yMhp9ze36GOsUgBHJz8GZNWT5a/OfsSCLFIAZyRhSSVQfJExjVZl0QKsJOIl8FI2yUCGAvXv0UKsI90nDBtx18B0San3MY4GEUeKYA5LeLF0Ze8d3AcCTnlXgxvmEkaRjYaiQYCjMZPLTLnQQ+IVBMuFycm412YjH5GIKfcxiBEjEX2gAdJaQf4A7g6G/2MQE65t8AfNieIFOANElME3IjaQ7B7O8RVW9UVkQI4UKmKF3U+LO8wIt6ZXfMEfqTNR3LGCokTKcBxMnoZTAFOg52+RkJOuX3wcYoYIRYpgAk5H3BK/CGF6AUROeU2BvQxFi1ATFYtsgwEaFHsToYa9IDgj+VL+HxA4cqQ44I6sI1tv4CjNYvsAY7RfTzlrdCFkLpvwja2lePJuo2bXh8pwIsk4ZvA9WXu83mhL4YajSMFOF0jbtWlkVw9Y0UKsIlIVTs3uKTSNnLFZtCKRQpwgYzfBI4Anbo2gW19BHYRnlYsUgATNnHH/00XQ2zrur9crSBagFaS7hWk7rkcAdwOk/KW7RlKr2m7XJZT2baZQl45Ajj/LjSi4P0a1ykry6lyI0eOAI7O0nfq46mwB5QpeYPyY7T5FqRWlnvhmhwBlhZaDBVclJw5dNiJV3exum8wTWZJWpGWcwSYTyM3JuAK5o5tl6aeLdS2W3iOcObwET41c16QVqblHAH8IXE9Pm1r2b3Dezlwm9oGfNPbX912xjLmHmKaA+4GG0/NedDTcgSQwG0p6z0YBm5He4tz0c8ChuMzljEJWWrm6nad0pPXV+YK4CjvUxo6TMV12nzz5mrOlYnmCiCRE5S3OZgIump2e/+FxlyzcqwjwDXCvzhwuroM3xXz1/55kvkH1LImAhhgFy92s6fxBvWW6O5xx/JtwFj+o5Y7xlw8cRVpN7nUtqYCXAt0gAO7nf/A9AnHzubagLF+Jd4E4N0A18z6FaBZ1A61GgjQoQ/jpqQy6ntAv6pdBQAA//+uVQ3ZAAAABklEQVQDAJUfTZCeXjy5AAAAAElFTkSuQmCC) center/contain no-repeat}
+.tsv-sh .tsv-i3{-webkit-mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEXklEQVR4AeybW+gNXxTHz///9v+7lxBK7hLKpTx4QCmRW+JRSpRyyYM8yP3yJFHICy8oj3IJjzyRayiUewmhyL0ovp+aUb89a589c87RmRnza33Pnr322mu+e806M/M7s+bf2l/+VwXgL0+AWpUBLc6AefJ3Q/gknBYGCs0KPs7KCT7xPUfbLZNWZsAAsTohjBU6CbOEI0KzclQOZgj4xPdJbfcXWiKtDMBogxGEDXUm1STDepSha0jVygD8bzDgqBnqplVdmvYQOWhlACKXxWoaCcAILXG5sF84JVyIsFmtJfF4o63lc4uUsT/OCfvUh9NwtZkkSwAmyvNV4Z5wUFghzBYmRxip1pJ4vNHW8sm+Yn9cFVbKCE731V4WJgipJG0A2MEleUztWLbtEg7UFe0czmrqS5oAbJILUuwftUURuMJ5fYhwKADz5WCrUFTZKeJ8TdXYUi8AvTUldCPzSDYXI9xVa0k83mhr+WRfsT84WDax7pg2egqm1AvAds3wXcfJin4aHyJMiYBOmwmJxxttEw6l4CoQ+4MDXDjaGkpIV2lYi5pazf3wBYBJy1xj9b8IQwUIvFCbF4HLBpEZJnwWXOES2dlV0vcFYDqDBlZL91CwhOC4ekvn2oT63wwDa5GYPdDHGsGSaZbSF4BxhvFX6Q4LPrljDFw3dFlVN40Jtw1drDqkDSvw1pq8vwf0kRNXrrkKp/9Mff4dhjBH6Iz6i4VmZZEcnBNYFL7navu5UE+wc8f7ugr6vgywvi+vmBAAt6VEmvlcfp4E7NMMc5afKUNOyPjm9lvduvLSGOW8llD7ApAwLKuiCkBZj2zadWXJgIVy+rMgWCCeqcQXAG52UjkokNFgi6svAN0t44Lrelj8fQH4bhkXXPfD4u8LwFPLuOC6xxZ/XwDeG8b8BjdV+iKAf5VFtYN86NCLOr4ARMMdmjfqEYQiAK6iG5YsAQh7y6FFiFIVgFCEyj5eZUDZj3BofVUGhCJU9vEqA8p+hEPrqzIgFKGyj1cZUPYjHFpflQGhCJV9vMqAsh3hrOvxZQB1ua4v64Gpa5OXvsX1o0XOF4DXhvF4Q5dXlcXVfLjrCwBV2e7iKIVd4ipz2F8qTv8Jrlhr8tYHUJ7uOqC/Vx+DhLwKpfV7POTOW3pfBvB9OW5MoEiZSFIIYQy3VQUnCiOoTXCJUHJP0Yar92YAhjv4MNBNOt4LeKeW0tl2/0x+Szx4jgEnuKmbkG0JTaTwZQDD1OKtY8MDnh9SOhvX7LarHSN+voVrqEbJrK+wq24GMHmXPrzR01jeZaMIHhC8Ui8D4kmUwVOj8zZWFKDlyRCv2fi+xr+XkCYAGFOlxfP13epYN0lS50J4/kfFKFcD86zvskwbAObhfK02egmUv5FavBnGg8h2gqoxXt6gnI5zARWj5hlfvBOSJQDxZAomKaLm5MLLCnHNbrta6gZXiRxF0WqySSMByLaHnFtXAcj5Afrj9AqfAc1G6BcAAAD///b1UKMAAAAGSURBVAMAQR87kE4NzAcAAAAASUVORK5CYII=) center/contain no-repeat;mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEXklEQVR4AeybW+gNXxTHz///9v+7lxBK7hLKpTx4QCmRW+JRSpRyyYM8yP3yJFHICy8oj3IJjzyRayiUewmhyL0ovp+aUb89a589c87RmRnza33Pnr322mu+e806M/M7s+bf2l/+VwXgL0+AWpUBLc6AefJ3Q/gknBYGCs0KPs7KCT7xPUfbLZNWZsAAsTohjBU6CbOEI0KzclQOZgj4xPdJbfcXWiKtDMBogxGEDXUm1STDepSha0jVygD8bzDgqBnqplVdmvYQOWhlACKXxWoaCcAILXG5sF84JVyIsFmtJfF4o63lc4uUsT/OCfvUh9NwtZkkSwAmyvNV4Z5wUFghzBYmRxip1pJ4vNHW8sm+Yn9cFVbKCE731V4WJgipJG0A2MEleUztWLbtEg7UFe0czmrqS5oAbJILUuwftUURuMJ5fYhwKADz5WCrUFTZKeJ8TdXYUi8AvTUldCPzSDYXI9xVa0k83mhr+WRfsT84WDax7pg2egqm1AvAds3wXcfJin4aHyJMiYBOmwmJxxttEw6l4CoQ+4MDXDjaGkpIV2lYi5pazf3wBYBJy1xj9b8IQwUIvFCbF4HLBpEZJnwWXOES2dlV0vcFYDqDBlZL91CwhOC4ekvn2oT63wwDa5GYPdDHGsGSaZbSF4BxhvFX6Q4LPrljDFw3dFlVN40Jtw1drDqkDSvw1pq8vwf0kRNXrrkKp/9Mff4dhjBH6Iz6i4VmZZEcnBNYFL7navu5UE+wc8f7ugr6vgywvi+vmBAAt6VEmvlcfp4E7NMMc5afKUNOyPjm9lvduvLSGOW8llD7ApAwLKuiCkBZj2zadWXJgIVy+rMgWCCeqcQXAG52UjkokNFgi6svAN0t44Lrelj8fQH4bhkXXPfD4u8LwFPLuOC6xxZ/XwDeG8b8BjdV+iKAf5VFtYN86NCLOr4ARMMdmjfqEYQiAK6iG5YsAQh7y6FFiFIVgFCEyj5eZUDZj3BofVUGhCJU9vEqA8p+hEPrqzIgFKGyj1cZUPYjHFpflQGhCJV9vMqAsh3hrOvxZQB1ua4v64Gpa5OXvsX1o0XOF4DXhvF4Q5dXlcXVfLjrCwBV2e7iKIVd4ipz2F8qTv8Jrlhr8tYHUJ7uOqC/Vx+DhLwKpfV7POTOW3pfBvB9OW5MoEiZSFIIYQy3VQUnCiOoTXCJUHJP0Yar92YAhjv4MNBNOt4LeKeW0tl2/0x+Szx4jgEnuKmbkG0JTaTwZQDD1OKtY8MDnh9SOhvX7LarHSN+voVrqEbJrK+wq24GMHmXPrzR01jeZaMIHhC8Ui8D4kmUwVOj8zZWFKDlyRCv2fi+xr+XkCYAGFOlxfP13epYN0lS50J4/kfFKFcD86zvskwbAObhfK02egmUv5FavBnGg8h2gqoxXt6gnI5zARWj5hlfvBOSJQDxZAomKaLm5MLLCnHNbrta6gZXiRxF0WqySSMByLaHnFtXAcj5Afrj9AqfAc1G6BcAAAD///b1UKMAAAAGSURBVAMAQR87kE4NzAcAAAAASUVORK5CYII=) center/contain no-repeat}
+.tsv-sh .tsv-i4{-webkit-mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFMklEQVR4AeyaV8gcVRiGY8GCFUQRbGADKwoqWLD3jhfe2RALWMGGBcGGYsWOImK9ULF3xIKgYkMsKCgqNlBBE1JICAnJ84RMkjl7zs7M7szubP75ed/5Tp93vv/MmVN21WlT/K9zwBTvANO6HtD1gCnuge4VmOIdoBsEu1dgwFdgS+rtAw9sCdWyBVoqo2wPWIuWL4HvwUXwN/gRfL8lVMvvaJkL34UXw1Io44BjaekneDs8CLYZ/qMORuBd8A94FOyLIgfcSu1X4eZw0qDmNxB9E0yinwOuoNZlcNJxFQ+QfI6UA/aj0i1wZYE9eS8fJmTKAfeEBVeIP0D4aLgeXKUlVMsxaHkIpnB/LCPmgCMpuDsM8S8JO8Lz4JtwNmwL1OL7fi6CdoJqxeSwB7EjYA4xB5yYK7E8sgnBx+E2sK3YFmGPQbVienBcmBJzgO9/WC6L70ngW6inMa2Cmr5BkRoxUewbpsYcsFlYKIivTfxB+BLcCI4bangZEWpSG8EkemaLMQdsmKyezziB6A/wcDguOF6p4fiSAnRWrmjMAbkCBZGNyX8b9vtqkF07nPHdR6sOxmogOBjKOuBJmp8PU7iAjO/hLrBpeA/fdb9GqXupVc2p/GXpZR3gdNjPiGuCZZWDwA7EP4cumpwfEKwVtumM7gta3Q6m4Cuh1tdSBVZML+sA6zj670rgXpjCmmS4aPoAuymsCw7MtumMbo1Eo65SfRV3I1+tmGJUcYCtzeNyITwUxiYbJC/B/lz9T5yEHRa24etlm6m21HIYmRdBuz+mHKo6IGvVNbezwreyhIj1a/I86U5M1sVWhXWeoJJtrI9NwddTLWpKlUmmD+oAG/yPi+vtc7BzYAqnkfEd7DdBITsHd3isc0ouNR/xnmeR5CdQLQSrYxgHZHd7mIBjw1fYFLYi4xN4HVwNprA6GTfCD6F1MFF4L+/5SDS3QmIdDvB2v3Bxuenmw0LCMfjg15KhI7bGhjDtMxKvhpbF9MC2byDVe3lPgsOhLgeoYgGXa6CDlXuGBKPwVfianDNhhrMJ+G2PrULJWgLb3JuQTvReBItRVKJOB2T3+piA3fMpbAoOcHZf1xPO413Hr5MqTLqrUCdAzjOI1ocmHKC6mVwcwE7GzoApuJ5wEEvlTyfDz+Dp2FmwdjTlgEzocwR2hg5qmEqwjp+3FyvVqli4aQco5y8uB8DLYVlcSkHr/I1tFKNwQPYAtxFwbOi3nnD2aJk7KDsSjNIBPpBzdB8w3KB0Hn83BSrN4yk/NEbtAAW7njifgBspHrVJ5/EeZ1Wax9PG0BiHAzLR7xA4ZCkHmsdTd2iM0wFDi6+jgc4BdXixpW24g1QoLdYDYjM3DxwKG2tZgdgBzv+hxpgD/gkLEe+3SCG7lYhp7plYxRzgkjR8Io+UPHML09sad4NWzaG+T8OEmAOeCQsRdx/+Bay/DcK0Gmp8BYVu0GJy6Hm2mANep8qPMMT2JLhmPxXbb1ua7LFATWdwZ2ebsTHLjVUPcSiyHDEHmHu9lwg3IM21uQ5y+tomqulR9KU2UN2OIzuPlAOeplg4XydpYuE649mY+pQDLOt8fWX4mczNPIzrDEwv+jnA0ldy8Wdyf2InDWr2pzz+SCqpvcgBVnRQ9FzdX439akLL+TP6PJ9Us6fHRNMo44Cstudybl27q+sPJttID0X9AtyZiS6yVRyQteXprAeVbeSXmciydhAHlG17Isp1DpiIf1ODIrse0KBzJ6LprgdMxL+pQZFdD2jQuSNpetibLAYAAP//lK9lsAAAAAZJREFUAwAMLhqQjkXWowAAAABJRU5ErkJggg==) center/contain no-repeat;mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFMklEQVR4AeyaV8gcVRiGY8GCFUQRbGADKwoqWLD3jhfe2RALWMGGBcGGYsWOImK9ULF3xIKgYkMsKCgqNlBBE1JICAnJ84RMkjl7zs7M7szubP75ed/5Tp93vv/MmVN21WlT/K9zwBTvANO6HtD1gCnuge4VmOIdoBsEu1dgwFdgS+rtAw9sCdWyBVoqo2wPWIuWL4HvwUXwN/gRfL8lVMvvaJkL34UXw1Io44BjaekneDs8CLYZ/qMORuBd8A94FOyLIgfcSu1X4eZw0qDmNxB9E0yinwOuoNZlcNJxFQ+QfI6UA/aj0i1wZYE9eS8fJmTKAfeEBVeIP0D4aLgeXKUlVMsxaHkIpnB/LCPmgCMpuDsM8S8JO8Lz4JtwNmwL1OL7fi6CdoJqxeSwB7EjYA4xB5yYK7E8sgnBx+E2sK3YFmGPQbVienBcmBJzgO9/WC6L70ngW6inMa2Cmr5BkRoxUewbpsYcsFlYKIivTfxB+BLcCI4bangZEWpSG8EkemaLMQdsmKyezziB6A/wcDguOF6p4fiSAnRWrmjMAbkCBZGNyX8b9vtqkF07nPHdR6sOxmogOBjKOuBJmp8PU7iAjO/hLrBpeA/fdb9GqXupVc2p/GXpZR3gdNjPiGuCZZWDwA7EP4cumpwfEKwVtumM7gta3Q6m4Cuh1tdSBVZML+sA6zj670rgXpjCmmS4aPoAuymsCw7MtumMbo1Eo65SfRV3I1+tmGJUcYCtzeNyITwUxiYbJC/B/lz9T5yEHRa24etlm6m21HIYmRdBuz+mHKo6IGvVNbezwreyhIj1a/I86U5M1sVWhXWeoJJtrI9NwddTLWpKlUmmD+oAG/yPi+vtc7BzYAqnkfEd7DdBITsHd3isc0ouNR/xnmeR5CdQLQSrYxgHZHd7mIBjw1fYFLYi4xN4HVwNprA6GTfCD6F1MFF4L+/5SDS3QmIdDvB2v3Bxuenmw0LCMfjg15KhI7bGhjDtMxKvhpbF9MC2byDVe3lPgsOhLgeoYgGXa6CDlXuGBKPwVfianDNhhrMJ+G2PrULJWgLb3JuQTvReBItRVKJOB2T3+piA3fMpbAoOcHZf1xPO413Hr5MqTLqrUCdAzjOI1ocmHKC6mVwcwE7GzoApuJ5wEEvlTyfDz+Dp2FmwdjTlgEzocwR2hg5qmEqwjp+3FyvVqli4aQco5y8uB8DLYVlcSkHr/I1tFKNwQPYAtxFwbOi3nnD2aJk7KDsSjNIBPpBzdB8w3KB0Hn83BSrN4yk/NEbtAAW7njifgBspHrVJ5/EeZ1Wax9PG0BiHAzLR7xA4ZCkHmsdTd2iM0wFDi6+jgc4BdXixpW24g1QoLdYDYjM3DxwKG2tZgdgBzv+hxpgD/gkLEe+3SCG7lYhp7plYxRzgkjR8Io+UPHML09sad4NWzaG+T8OEmAOeCQsRdx/+Bay/DcK0Gmp8BYVu0GJy6Hm2mANep8qPMMT2JLhmPxXbb1ua7LFATWdwZ2ebsTHLjVUPcSiyHDEHmHu9lwg3IM21uQ5y+tomqulR9KU2UN2OIzuPlAOeplg4XydpYuE649mY+pQDLOt8fWX4mczNPIzrDEwv+jnA0ldy8Wdyf2InDWr2pzz+SCqpvcgBVnRQ9FzdX439akLL+TP6PJ9Us6fHRNMo44Cstudybl27q+sPJttID0X9AtyZiS6yVRyQteXprAeVbeSXmciydhAHlG17Isp1DpiIf1ODIrse0KBzJ6LprgdMxL+pQZFdD2jQuSNpetibLAYAAP//lK9lsAAAAAZJREFUAwAMLhqQjkXWowAAAABJRU5ErkJggg==) center/contain no-repeat}
+.tsv-sh .tsv-i5{-webkit-mask:url(data:image/png;base64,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) center/contain no-repeat;mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAGp0lEQVR4AeyaV4gsRRSGrxHMEUTFiL6IOScw5xwwiwlR9MGAKCKKAcWAOeKDigGzmAOIWTCL8UGMqCAmzAnT983d2TtTfXqm49277Cz/P1V1qupU9enuOqeqd/ZpU/xvZIAp/gBMGz0Boydgiltg9ApM8QeglUVwToy6KTwQnjRG88rmoDxLoclXwAu8iav7Dj4Pb4UXjdG8sm8p3wDXhbMEmjDAmlzJa9ALPIR0QZiHhak4DL4KX4SrwQlFXQNszey9kHVIy2JjOth3M9IJQx0DbMOsn4DzwqpYgI5Pwq3ghKCqAVZitnfBQf3/pf69MZonG8JF825qloczHYMuIG8ys1FxD/R9JsngESS+EvOQrjpG8y58j1OOsAjC++BMRxUDuIitEcz0T2THwZ3hG/Av2IX51ynsAI+Hlkn6sBalg2GrSJVXMcAJqZKx8tGkV8BhuJwGtiXJ4MSMpGVBWQP47vtYp9NyMTQGSOV55RupeAym0KWunAoLlE+mzcPwErgcLIyyBtg/R/PZOfJB4nNzKvfJkeeJb6PiArgT9Ok0JlmIfCGUNYCLW6rYd/+VVFig/DJt/oApojHSNr1l15ze8uIU1oaFUNYAiwZan0b2NywL+7wQdMrzLkHTjiiKPDVCp3LYT1kD6LNTnZ+kghLlD4O2cwey1kRlDfBNMJPIJQbNQlHU9+uwZUvCsgaIJufKXXV6Ud+vqiqr0q+sAVxh03HcCxyRCguUj6SNESJJH6Ix+ho0WShrAEPg/4IJXIZsaVgUS9HwUpjiHwT3wxT6+UcRPhMQUQZnIknbPoUsEyeUNYCHHW5c0NWH+Sl56GFKdiD00XfSYj6Y4g4E38NedP28YbRb55S9bbv5Vcik7bZAlokTyhoAHdNO5Sfa3W2O/B04yI9vSL1tPD0i2wfv/ul9kumF1M9Pl1b/1UWOxwlVDPAxY+dFcW5pDXAeoI3R4Z6k+0LzD5F6ALIMaYSzEEYuNXrlaFoL7mg7CqoYwI6+Y16o+ZQefO6K0Lt5L6mPtXnvZN54RpJ5Rs3bQqO6EvRk7kw7nfMm1Kkc8OMr4J39ckCbolXq2JvG6iTJ4FAkp0AN8SxpSkQZvI8kbWfE6sK7PnU/wg6qGsDOn/HjIYenPmQrwb7q+HxAb/cLF1LvIug6k5KqDHxCO+2o6aZbkne77bzJTkcdA6jBoMXDzfMo/AyL4icangM3guogmRjUNYCz9mJOI6NvNyDSX0cnPu4aPS47nLZLwjNgGaPRvHk0YYDurH4h40cP3+cVyfvoebEeoemTlVnnYchv1LeJwp6jCQMY2OzF1VwHdZFe3BfkjcQ0iBfsguRi9zvyj+C1UBdpX7KNY9zNDdNcxwB+1TH6c4doiHwUg60Ah8EnwTNBXaR9b6aDukgqYXxF7+mdRpM9Vf3ZKgZwB2dc/Taq/Og5F2lV2NeTYHWpc/UKinSPvd3084U3VGUNcAwjvQmNq0kahTrfQqO7RJLC6MYJLr4ZPz9MS1EDuOX1w8XVwxQ2UH89Om6HjkkyFN04wUPRjJ8f1ruoAbz4PYYo83124q76RluuB+73pfkN6K9XMDT2MznFXOxHjWsESbsYZgBXUxe47XKm4cGm+3ejtCVocwD0+4Cfvz8l792R5o339QgerdvWO/YgbdwFkmSwPZJboHMgaQfDDHANw+riSDLQrXmnfTJciAr7XjQZ9/vO7kbeJ0O3STaDg5BcCVvDIAPsyKi6K5IMnkPigaYLItlacGfmd0G3ypGiYxH6KZ6keQwywPk5w/l4+0p4OpTTpLTYNUGdeQa9uLTGgh3yDKB/j4KTD9C7LfS9JmkUv6LNO22kSLYPzsW1o0/YRCHPAPr7SL/rwQ9RRUMynyo9QKQub05R28KyyACL0dttKkkfdHHv9knaKRjF6XlS7ZsgGLp3oE0pRAbQPUWup9XVOJn1VUnZonNybuYbY2SA9QLtbi5eCuRtifQyvg6pfk+PUlmtcmSA6NTWR7KMn681KTo7lkES2T5Ec+trULYQGWDZQImblEDcqigaM5pbrUlEBois7LFXrYEqdI7GjOZWQfWMLpEBos9b0fs4Q0s7OYOjVLP/WJnKapUjA0TRmJ+zag1UobOHJGm3aG5pm1LlyACe0PgfXJ7tOaAblrzNSqnBSjb2/H53+jgHo0T/C8x/xkbUHCIDGIq6EfLrrR8Ro9W4uRkM1uQ3Rufga7kLTaNvh4irIzJAdW2TsOfIAJPwpjU65dET0Kg5J6Gy0RMwCW9a35TrFv4HAAD//598LvUAAAAGSURBVAMAvzUSkFko8U4AAAAASUVORK5CYII=) center/contain no-repeat}
+#tsv-sh-1:checked ~ .tsv-tiles label[for="tsv-sh-1"],#tsv-sh-2:checked ~ .tsv-tiles label[for="tsv-sh-2"],#tsv-sh-3:checked ~ .tsv-tiles label[for="tsv-sh-3"],#tsv-sh-4:checked ~ .tsv-tiles label[for="tsv-sh-4"],#tsv-sh-5:checked ~ .tsv-tiles label[for="tsv-sh-5"]{background:#4460af;border-color:#4460af;color:#ffffff;box-shadow:0 8px 18px rgba(68,96,175,.30)}
+#tsv-sh-1:checked ~ .tsv-tiles label[for="tsv-sh-1"] .tsv-ico,#tsv-sh-2:checked ~ .tsv-tiles label[for="tsv-sh-2"] .tsv-ico,#tsv-sh-3:checked ~ .tsv-tiles label[for="tsv-sh-3"] .tsv-ico,#tsv-sh-4:checked ~ .tsv-tiles label[for="tsv-sh-4"] .tsv-ico,#tsv-sh-5:checked ~ .tsv-tiles label[for="tsv-sh-5"] .tsv-ico{background:#ffffff}
+#tsv-sh-1:focus ~ .tsv-tiles label[for="tsv-sh-1"],#tsv-sh-2:focus ~ .tsv-tiles label[for="tsv-sh-2"],#tsv-sh-3:focus ~ .tsv-tiles label[for="tsv-sh-3"],#tsv-sh-4:focus ~ .tsv-tiles label[for="tsv-sh-4"],#tsv-sh-5:focus ~ .tsv-tiles label[for="tsv-sh-5"]{outline:3px solid #1f2937;outline-offset:2px}
+.tsv-sh .tsv-p{display:none;background:#ffffff;border:1px solid #c3cde6;border-radius:18px;box-shadow:0 10px 30px rgba(68,96,175,.12);padding:28px 28px 30px;margin-top:18px}
+#tsv-sh-1:checked ~ .tsv-panels .tsv-p1,#tsv-sh-2:checked ~ .tsv-panels .tsv-p2,#tsv-sh-3:checked ~ .tsv-panels .tsv-p3,#tsv-sh-4:checked ~ .tsv-panels .tsv-p4,#tsv-sh-5:checked ~ .tsv-panels .tsv-p5{display:block}
+.tsv-sh ul.tsv-karten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}
+.tsv-sh ul.tsv-karten>li{margin:0;padding:0;background:#ffffff;border:1px solid #c3cde6;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tsv-sh ul.tsv-karten>li:hover{border-color:#4460af;box-shadow:0 6px 16px rgba(68,96,175,.15)}
+.tsv-sh a.tsv-kl{display:flex;flex-direction:column;gap:4px;flex:1;padding:18px 18px 14px;color:#1f2937;text-decoration:none;font-weight:normal;position:relative}
+.tsv-sh a.tsv-kl:hover{background:#f3f6fc}
+.tsv-sh a.tsv-kl:focus{outline:3px solid #1f2937;outline-offset:-3px}
+.tsv-sh a.tsv-kl strong{display:block;font-size:1.25em;padding-right:28px}
+.tsv-sh a.tsv-kl .tsv-pf{position:absolute;top:18px;right:18px;color:#4460af;font-weight:bold;font-size:1.2em;line-height:1}
+.tsv-sh a.tsv-kl .tsv-t{display:block;color:#4b5563;font-size:.95em}
+.tsv-sh ul.tsv-chips{list-style:none;margin:0;padding:0 18px 16px;display:flex;flex-wrap:wrap;gap:6px}
+.tsv-sh ul.tsv-chips li{margin:0;padding:0}
+.tsv-sh ul.tsv-chips a,.tsv-sh a.tsv-chip{display:inline-block;padding:4px 11px;border:1px solid #4460af;border-radius:999px;background:#f3f6fc;color:#2f4687;font-size:.85em;font-weight:bold;text-decoration:none}
+.tsv-sh ul.tsv-chips a:hover,.tsv-sh ul.tsv-chips a:focus,.tsv-sh a.tsv-chip:hover,.tsv-sh a.tsv-chip:focus{background:#4460af;color:#ffffff}
+.tsv-sh .tsv-kontakt{border:1px solid #c3cde6;border-radius:14px;padding:16px 20px;margin:0 0 1.1em;display:grid;grid-template-columns:7.5em 1fr;gap:6px 10px;background:#f3f6fc}
+.tsv-sh .tsv-kontakt b{color:#2f4687}
+.tsv-sh a.tsv-knopf{display:inline-block;padding:13px 22px;background:#4460af;color:#ffffff;border:2px solid #4460af;border-radius:12px;text-decoration:none;margin:.2em 10px .6em 0}
+.tsv-sh a.tsv-knopf:hover,.tsv-sh a.tsv-knopf:focus{background:#364f8c;border-color:#364f8c;color:#ffffff}
+.tsv-sh a.tsv-knopf:focus{outline:3px solid #1f2937;outline-offset:2px}
+.tsv-sh a.tsv-knopf.tsv-zwei{background:#ffffff;color:#2f4687}
+.tsv-sh a.tsv-knopf.tsv-zwei:hover,.tsv-sh a.tsv-knopf.tsv-zwei:focus{background:#4460af;color:#ffffff}
+@media (max-width:760px){
+.tsv-sh .tsv-tiles{grid-template-columns:1fr 1fr}
+.tsv-sh .tsv-tiles label:last-of-type{grid-column:1/-1}
+.tsv-sh .tsv-p{padding:20px 14px 22px}
+.tsv-sh h2{font-size:1.5em}
+.tsv-sh .tsv-kontakt{grid-template-columns:1fr;gap:2px}
+.tsv-sh ul.tsv-karten{grid-template-columns:1fr}
 }
-*{box-sizing:border-box}
-html{background:var(--farbe-flaeche)}
-body{
-  margin:0;padding:4px 2px 24px;background:var(--farbe-flaeche);color:var(--farbe-text);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  font-size:17px;line-height:1.55;
-}
-a{color:var(--farbe-primaer)}
-button{font:inherit;color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--farbe-akzent);outline-offset:3px;border-radius:8px}
-.app{max-width:1100px;margin:0 auto}
-
-/* ---------- Kacheln ---------- */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:0 0 20px}
-.tile{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-  padding:16px 8px;min-height:6.2em;text-align:center;cursor:pointer;
-  background:var(--farbe-karte);border:1px solid var(--farbe-linie);border-radius:var(--radius);
-  font-weight:700;font-size:1rem;line-height:1.2;
-  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease,color .15s ease;
-}
-.tile svg{width:28px;height:28px;fill:none;stroke:var(--farbe-primaer);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tile:hover{transform:translateY(-3px);box-shadow:var(--schatten);border-color:var(--farbe-primaer)}
-.tile[aria-current="true"]{background:var(--farbe-primaer);border-color:var(--farbe-primaer);color:#fff;box-shadow:var(--schatten)}
-.tile[aria-current="true"] svg{stroke:#fff}
-
-/* ---------- Inhaltsbereich ---------- */
-.panel{
-  background:var(--farbe-karte);border:1px solid var(--farbe-linie);border-radius:var(--radius);
-  box-shadow:var(--schatten);padding:28px;min-height:320px;
-}
-.panel > *{animation:ein .18s ease}
-@keyframes ein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.panel h2{margin:0 0 6px;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;letter-spacing:-.01em}
-.panel h2:focus{outline:none}
-.panel h3.kat{margin:26px 0 10px;font-size:.82rem;font-weight:700;color:var(--farbe-primaer);text-transform:uppercase;letter-spacing:.07em}
-.lead{margin:0 0 20px;color:var(--farbe-text-hell);max-width:62ch}
-
-/* Pfad (Brotkrumen) */
-.krumen{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 14px;font-size:.92rem;color:var(--farbe-text-hell)}
-.krumen button{background:none;border:0;padding:2px 4px;cursor:pointer;color:var(--farbe-primaer);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.krumen button:hover{color:var(--farbe-akzent)}
-.krumen .trenner{color:var(--farbe-linie)}
-.krumen [aria-current]{font-weight:700;color:var(--farbe-text)}
-
-/* Auswahlkarten */
-.karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.karte{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;cursor:pointer;
-  padding:18px 20px;background:var(--farbe-karte);border:1px solid var(--farbe-linie);border-radius:14px;
-  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
-}
-.karte:hover{transform:translateY(-3px);box-shadow:var(--schatten);border-color:var(--farbe-primaer)}
-.karte strong{display:block;font-size:1.1rem;line-height:1.25}
-.karte small{display:block;margin-top:4px;color:var(--farbe-text-hell);font-size:.9rem;line-height:1.4}
-.karte .pfeil{flex:none;color:var(--farbe-primaer);font-weight:700;font-size:1.2rem}
-.karten.gross .karte{padding:22px 22px;min-height:7em;align-items:flex-start}
-
-/* Informationen zur Gruppe */
-.info{margin:18px 0 0;display:grid;gap:12px}
-.info div{background:var(--farbe-flaeche);border-radius:12px;padding:14px 18px}
-.info dt{font-size:.78rem;font-weight:700;color:var(--farbe-primaer);text-transform:uppercase;letter-spacing:.07em;margin:0 0 4px}
-.info dd{margin:0;white-space:pre-line}
-.info ul{margin:0;padding-left:20px}
-
-/* Buttons */
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.btn{
-  display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;cursor:pointer;
-  background:var(--farbe-primaer);color:#fff;border:2px solid var(--farbe-primaer);
-}
-.btn:hover{background:var(--farbe-primaer-dunkel);border-color:var(--farbe-primaer-dunkel)}
-.btn.rand{background:transparent;color:var(--farbe-primaer)}
-.btn.rand:hover{background:var(--farbe-primaer-hell);color:var(--farbe-primaer-dunkel)}
-
-/* Aktuelles */
-.meldungen{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.meldungen a{
-  display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:var(--farbe-text);font-weight:700;
-  padding:16px 20px;border:1px solid var(--farbe-linie);border-radius:14px;
-  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
-}
-.meldungen a:hover{transform:translateY(-2px);box-shadow:var(--schatten);border-color:var(--farbe-primaer)}
-.meldungen .pfeil{color:var(--farbe-primaer)}
-.meldungen small{display:block;font-weight:500;color:var(--farbe-text-hell)}
-
-/* Termine */
-.termine-frame{display:block;width:100%;height:600px;border:1px solid var(--farbe-linie);border-radius:var(--radius);background:#fff}
-
-/* Kontakt / Mitglied werden */
-.boxen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.box{background:var(--farbe-flaeche);border-radius:14px;padding:18px 20px}
-.box h3{margin:0 0 6px;font-size:1.02rem}
-.box p,.box address{margin:0;font-style:normal}
-.liste{margin:14px 0 0;padding-left:20px;color:var(--farbe-text-hell)}
-
-@media (max-width:600px){
-  .panel{padding:18px}
-  .tiles{grid-template-columns:repeat(2,1fr)}
-  .tile{min-height:5.4em}
-  .termine-frame{height:520px}
-}
-@media (prefers-reduced-motion:reduce){
-  .panel > *{animation:none}
-  .tile,.karte,.meldungen a{transition:none}
-  .tile:hover,.karte:hover,.meldungen a:hover{transform:none}
-}
+.tsv-sh iframe.tsv-kal{display:block;width:100%;height:620px;border:1px solid #c3cde6;border-radius:14px;background:#ffffff;margin:0 0 .8em}
+@media (max-width:760px){.tsv-sh iframe.tsv-kal{height:560px}}
 </style>
 </head>
-<body>
+<body style="margin:0;padding:8px">
 
-<div class="app">
-  <nav class="tiles" id="kacheln" aria-label="Bereiche der Vereinsseite"></nav>
-  <main class="panel" id="inhalt"></main>
-  <noscript>
-    <p>Diese Seite benötigt JavaScript. Die Vereinsseite findest du unter
-    <a href="https://www.tsv-simmozheim.de/" target="_top">www.tsv-simmozheim.de</a>.</p>
-  </noscript>
+
+<div class="tsv-sh" id="tsv-sh">
+<a class="tsv-vorstand" href="https://tsv-simmozheim.de/Hauptverein/AllgemeineInfos/Organisation/"><span><strong>Vorstand</strong><span class="tsv-t">Präsidium und Abteilungsleitungen des TSV Simmozheim</span></span><span class="tsv-pf" aria-hidden="true">→</span></a>
+<fieldset>
+<legend class="tsv-vh">Bereich auswählen</legend>
+
+<input class="tsv-r" type="radio" name="tsv-sh-wahl" id="tsv-sh-1" checked>
+<input class="tsv-r" type="radio" name="tsv-sh-wahl" id="tsv-sh-2">
+<input class="tsv-r" type="radio" name="tsv-sh-wahl" id="tsv-sh-3">
+<input class="tsv-r" type="radio" name="tsv-sh-wahl" id="tsv-sh-4">
+<input class="tsv-r" type="radio" name="tsv-sh-wahl" id="tsv-sh-5">
+
+<div class="tsv-tiles">
+<label for="tsv-sh-1"><span class="tsv-ico tsv-i1" aria-hidden="true"></span>Abteilungen</label>
+<label for="tsv-sh-2"><span class="tsv-ico tsv-i2" aria-hidden="true"></span>Aktuelles</label>
+<label for="tsv-sh-3"><span class="tsv-ico tsv-i3" aria-hidden="true"></span>Termine</label>
+<label for="tsv-sh-4"><span class="tsv-ico tsv-i4" aria-hidden="true"></span>Kontakt</label>
+<label for="tsv-sh-5"><span class="tsv-ico tsv-i5" aria-hidden="true"></span>Mitglied werden</label>
 </div>
 
-<script>
-/* ===================== 1. EINSTELLUNGEN ===================== */
+<div class="tsv-panels">
 
-// Adresse der bestehenden Homepage (ohne Schrägstrich am Ende)
-var BASIS = "https://www.tsv-simmozheim.de";
+<div class="tsv-p tsv-p1">
+<h2>Abteilungen</h2>
+<p class="tsv-sub">Wähle deine Abteilung – dort findest du die wichtigsten Seiten.</p>
+<ul class="tsv-karten">
+<li>
+<a class="tsv-kl" href="https://tsv-simmozheim.de/Turnen/Sportgruppen/"><strong>Turnen</strong><span class="tsv-pf" aria-hidden="true">→</span><span class="tsv-t">Eltern-Kind-Turnen, Kinderleichtathletik, Gymnastik, Fitness, Radsport &amp; mehr.</span></a>
+<ul class="tsv-chips">
+<li><a href="https://tsv-simmozheim.de/Turnen/AllgemeineInfos/AbteilungAnsprechpartner/">Ansprechpartner</a></li>
+<li><a href="https://tsv-simmozheim.de/Turnen/AllgemeineInfos/Uebungsleiterinfos/">Übungsleiterinfos</a></li>
+<li><a href="https://tsv-simmozheim.de/Radsport/MTB/">Radsport: Mountainbike</a></li>
+<li><a href="https://tsv-simmozheim.de/Radsport/IndoorCycling/TeamIndoorCycling/">Radsport: Indoor Cycling</a></li>
+<li><a href="https://tsv-simmozheim.de/Turnen/Archive/ArchivTurnen/">Archiv Turnen</a></li>
+<li><a href="https://tsv-simmozheim.de/Turnen/Archive/ArchivLaufen/">Archiv Laufen</a></li>
+</ul>
+</li>
+<li>
+<a class="tsv-kl" href="https://tsv-simmozheim.de/Fussball/AllgemeineInfos/"><strong>Fußball</strong><span class="tsv-pf" aria-hidden="true">→</span><span class="tsv-t">Bambini bis Aktive – Spiel, Spaß und Teamgeist auf dem Platz.</span></a>
+<ul class="tsv-chips">
+<li><a href="https://tsv-simmozheim.de/Fussball/AllgemeineInfos/">Allgemeine Infos</a></li>
+<li><a href="https://tsv-simmozheim.de/Fussball/Mannschaften/">Mannschaften</a></li>
+<li><a href="https://tsv-simmozheim.de/Fussball/Abteilungsausschuss/">Abteilungsausschuss</a></li>
+<li><a href="https://tsv-simmozheim.de/Fussball/Archiv/">Archiv</a></li>
+</ul>
+</li>
+<li>
+<a class="tsv-kl" href="https://tsv-simmozheim.de/Tennis/AllgemeineInfos/"><strong>Tennis</strong><span class="tsv-pf" aria-hidden="true">→</span><span class="tsv-t">Training für Kinder und Erwachsene, Medenrunde und Freizeitspiel.</span></a>
+<ul class="tsv-chips">
+<li><a href="https://tsv-simmozheim.de/Tennis/AllgemeineInfos/">Allgemeine Infos</a></li>
+<li><a href="https://tsv-simmozheim.de/Tennis/Manschaften/">Mannschaften</a></li>
+<li><a href="https://tsv-simmozheim.de/Tennis/Beitragsordnung/">Beitragsordnung</a></li>
+<li><a href="https://tsv-simmozheim.de/Tennis/TermineWissenenswertes/">Termine</a></li>
+</ul>
+</li>
+<li>
+<a class="tsv-kl" href="https://tsv-simmozheim.de/LineDance/LetsLineLineDancedesTSVSimmozheim/"><strong>Line Dance</strong><span class="tsv-pf" aria-hidden="true">→</span><span class="tsv-t">Tanzen in der Gruppe – Musik, Bewegung und gute Laune.</span></a>
+<ul class="tsv-chips">
+<li><a href="https://tsv-simmozheim.de/LineDance/LineDance/LetsLineUebungszeiten/">Übungszeiten</a></li>
+<li><a href="https://tsv-simmozheim.de/LineDance/LineDance/LetsLineNews/">News</a></li>
+<li><a href="https://tsv-simmozheim.de/LineDance/LineDance/LetsLineTaenze/">Tänze</a></li>
+<li><a href="https://tsv-simmozheim.de/LineDance/LineDance/LetsLineBerichte/">Berichte</a></li>
+<li><a href="https://tsv-simmozheim.de/LineDance/ArchivLineDance/ArchivNews/">Archiv News</a></li>
+<li><a href="https://tsv-simmozheim.de/LineDance/ArchivLineDance/ArchivBerichte/">Archiv Berichte</a></li>
+</ul>
+</li>
+</ul>
+</div>
 
-// Adresse der Kalenderseite (GitHub Pages). Bitte prüfen, ob sie stimmt.
-// Leer lassen = unter "Termine" erscheint nur der Link zu den Veranstaltungen.
-var TERMINE_URL = "";
+<div class="tsv-p tsv-p2">
+<h2>Aktuelles</h2>
+<p class="tsv-sub">Neuigkeiten aus dem Verein.</p>
+<ul class="tsv-karten">
+<li>
+<a class="tsv-kl" href="https://tsv-simmozheim.de/NEWSausdenAbteilungen/NewsausdenAbteilungen/?#5431"><strong>Kinder- und Jugendsport beim TSV Simmozheim – ohne Ehrenamt geht es nicht</strong><span class="tsv-pf" aria-hidden="true">→</span></a>
+</li>
+<li>
+<a class="tsv-kl" href="https://tsv-simmozheim.de/LineDance/LineDance/LetsLineNews/?#5413"><strong>FamilyDance in den Ferien</strong><span class="tsv-pf" aria-hidden="true">→</span></a>
+</li>
+<li>
+<a class="tsv-kl" href="https://tsv-simmozheim.de/Spendenkonto/Spende/?#5392"><strong>Spendenkonto</strong><span class="tsv-pf" aria-hidden="true">→</span></a>
+</li>
+<li>
+<a class="tsv-kl" href="https://tsv-simmozheim.de/Datenschutz/Datenschutz/?#4967"><strong>Datenschutzordnung TSV Simmozheim 1906 e.V.</strong><span class="tsv-pf" aria-hidden="true">→</span></a>
+</li>
+</ul>
+</div>
 
-// Kontaktdaten. Leer lassen = wird nicht angezeigt.
-var KONTAKT = {
-  name:    "TSV Simmozheim 1906 e.V.",
-  strasse: "Ostelsheimer Str. 40",
-  ort:     "75397 Simmozheim",
-  telefon: "07033 4739939",
-  email:   "Geschaeftsstelle@tsv-simmozheim.de"
-};
+<div class="tsv-p tsv-p3">
+<h2>Termine</h2>
+<p class="tsv-sub">Alle Termine des Vereins, wahlweise als Woche, Liste oder Monat.</p>
+<iframe class="tsv-kal" src="https://westfale1961.github.io/vereinsheim/" title="Vereinskalender" loading="lazy"></iframe>
+<a class="tsv-knopf tsv-zwei" href="https://westfale1961.github.io/vereinsheim/" target="_blank" rel="noopener">Kalender im eigenen Fenster öffnen</a>
+<a class="tsv-knopf tsv-zwei" href="https://tsv-simmozheim.de/Tennis/TermineWissenenswertes/">Tennis: Termine und Wissenswertes</a>
+</div>
 
-// Seiten auf der Homepage (Pfade)
-var SEITEN = {
-  ansprechpartner: "/Hauptverein/AllgemeineInfos/Organisation/",
-  beitraege:       "/Hauptverein/AllgemeineInfos/Beitraege/",
-  beitritt:        "/Downloadbereich/Dokumente/",
-  veranstaltungen: "/Veranstaltungen/VeranstaltungenundBelegungderSportstaetten/",
-  alleMeldungen:   "/NEWSausdenAbteilungen/NewsausdenAbteilungen/"
-};
+<div class="tsv-p tsv-p4">
+<h2>Kontakt</h2>
+<p class="tsv-sub">So erreichst du den Verein.</p>
+<div class="tsv-kontakt">
+<b>Präsident</b><span>Jörg Uwe Koske</span>
+<b>E-Mail</b><span><a href="mailto:praesident@tsv-simmozheim.de">praesident@tsv-simmozheim.de</a></span>
+<b>Telefon</b><span><a href="tel:+4970338933">07033 / 8933</a></span>
+</div>
+<ul class="tsv-chips" style="padding:0">
+<li><a href="https://tsv-simmozheim.de/Hauptverein/AllgemeineInfos/Organisation/">Vorstand und Abteilungsleitungen</a></li>
+<li><a href="https://tsv-simmozheim.de/Turnen/AllgemeineInfos/AbteilungAnsprechpartner/">Ansprechpartner Turnen</a></li>
+<li><a href="https://tsv-simmozheim.de/Impressum/Impressum/">Impressum</a></li>
+</ul>
+</div>
 
+<div class="tsv-p tsv-p5">
+<h2>Mitglied werden</h2>
+<p class="tsv-sub">Beitrittsformular ausfüllen und an den Verein senden. Die Beiträge des Hauptvereins und der Abteilungen findest du auf der Beitragsseite.</p>
+<a class="tsv-knopf" href="https://tsv-simmozheim.de/Hauptverein/AllgemeineInfos/Beitraege/">Beiträge und Beitrittsformular</a>
+<a class="tsv-knopf tsv-zwei" href="https://tsv-simmozheim.de/Hauptverein/Downloads/">Satzung und Ordnungen</a>
+</div>
 
-/* ===================== 2. NEWS (Aktuelles) ===================== */
-// Je Meldung: Titel, Pfad der Seite, optional Datum.
-var NEWS = [
-  { titel: "Kinder- und Jugendsport beim TSV Simmozheim – ohne Ehrenamt geht es nicht", pfad: "/NEWSausdenAbteilungen/NewsausdenAbteilungen/?#5431" },
-  { titel: "Spendenkonto",                                                              pfad: "/Spendenkonto/Spende/?#5392" },
-  { titel: "Datenschutzordnung TSV Simmozheim 1906 e.V.",                               pfad: "/Datenschutz/Datenschutz/?#4967" }
-  // Beispiel mit Datum:  { titel: "Neue Kurse", pfad: "/…/", datum: "12. November 2026" },
-];
+</div>
+</fieldset>
+</div>
 
-
-/* ===================== 3. ABTEILUNGEN ===================== */
-// g(Name, Pfad der Gruppenseite, optional Kurzinfo)
-//
-// Kurzinfo (optional) – Beispiel:
-//   g("Bodyfit", "/Turnen/Erwachsene/Bodyfit/", {
-//     text:    "Kräftigung und Ausdauer für den ganzen Körper.",
-//     zeiten:  ["Dienstag 19:00–20:00 Uhr", "Donnerstag 20:00–21:00 Uhr"],
-//     ort:     "Geißberghalle",
-//     kontakt: "Name, Telefon oder E-Mail"
-//   })
-// Nicht benötigte Felder einfach weglassen.
-function g(name, pfad, info){ return { name: name, pfad: pfad, info: info || null }; }
-
-var ABTEILUNGEN = [
-  {
-    name: "Turnen",
-    kurz: "Eltern-Kind-Turnen, Kinderleichtathletik, Gymnastik, Fitness & mehr.",
-    pfad: "/Turnen/AllgemeineInfos/InfosausderAbteilung/",
-     gruppen: [
-     { titel: "Allgemeines", eintraege: [
-        g("Infos aus der Abteilung",   "/Turnen/AllgemeineInfos/InfosausderAbteilung/"),
-        g("Sportgruppen",           "/Turnen/AllgemeineInfos/Sportgruppen/"),
-        g("Übungsleiterinfos",         "/Turnen/AllgemeineInfos/Uebungsleiterinfos/"),
-      ]},
-   
-      { titel: "Erwachsene", eintraege: [
-        g("Breitensport – Übersicht",  "/Turnen/Erwachsene/BreitensportUebersichtaufeinenBlick/"),
-        g("Athletik-Core-Training",    "/Turnen/Erwachsene/AthletikCoreTraining/"),
-        g("Bodyfit",                   "/Turnen/Erwachsene/Bodyfit/"),
-        g("Fitness",                   "/Turnen/Erwachsene/Fitness/"),
-        g("Frauengymnastik – Fit mit Musik", "/Turnen/Erwachsene/FrauengymnastikFitmitMusik/"),
-        g("Jedermannsport",            "/Turnen/Erwachsene/Jedermannsport/"),
-        g("Lauftreff",                 "/Turnen/Erwachsene/Lauftreff/"),
-        g("Volleyball",                "/Turnen/Erwachsene/Volleyball/")
-      ]},
-      { titel: "Radsport", eintraege: [
-        g("Mountainbike",              "/Radsport/MTB/AllgemeineInfos/"),
-        g("Indoor Cycling",            "/Radsport/IndoorCycling/TeamIndoorCycling/")
-      ]},
-     
-      { titel: "Archiv", eintraege: [
-        g("Archiv Turnen",             "/Turnen/Archive/ArchivTurnen/"),
-        g("Archiv Volleyball",         "/Turnen/Archive/ArchivVolleyball/"),
-        g("Archiv Laufen",             "/Turnen/Archive/ArchivLaufen/")
-      ]}
-    ]
-  },
-  {
-    name: "Fußball",
-    kurz: "Bambini bis Aktive – Spiel, Spaß und Teamgeist auf dem Platz.",
-    pfad: "/Fussball/Aktuelles/",
-    gruppen: [
-      { titel: "", eintraege: [
-        g("Aktuelle Infos aus der Abteilung",                 "/Fussball/AktuelleInfosAbteilungFussball/"),
-        g("Abteilungsausschuss",           "/Fussball/Abteilungsausschuss/"),
-        g("Mannschaften",                    "/Fussball/Mannschaften/"),
-        g("Archiv",                    "/Fussball/Archiv/")
-      ]}
-    ]
-  },
-  {
-    name: "Tennis",
-    kurz: "Training für Kinder und Erwachsene, Medenrunde und Freizeitspiel.",
-    pfad: "/Tennis/Aktuelles/",
-    gruppen: [
-      { titel: "", eintraege: [
-        g("Aktuelles",                 "/Tennis/Aktuelles/"),
-        g("Mannschaften",              "/Tennis/Mannschaften/"),
-        g("Beitragsordnung",           "/Tennis/Beitragsordnung/"),
-        g("Termine",                   "/Tennis/TermineWissenenswertes/")
-      ]}
-    ]
-  },
-  {
-    name: "Line Dance",
-    kurz: "Tanzen in der Gruppe – Musik, Bewegung und gute Laune.",
-    pfad: "/LineDance/LetsLineLineDancedesTSVSimmozheim/",
-    gruppen: [
-      { titel: "Let’s Line", eintraege: [
-        g("Line Dance des TSV Simmozheim",           "/LineDance/LetsLineLineDancedesTSVSimmozheim/"),
-        g("News",                                    "/LineDance/LineDance/LetsLineNews/"),
-        g("Anmeldung zum Schnupperkurs Herbst 2026", "/LineDance/LineDance/AnmeldungzumSchnupperkursHerbst2026/"),
-        g("TSV Line Dance",                          "/LineDance/LineDance/LetsLineTSVLineDance/"),
-        g("Übungszeiten",                            "/LineDance/LineDance/LetsLineUebungszeiten/"),
-        g("Tänze",                                   "/LineDance/LineDance/LetsLineTaenze/"),
-        g("Berichte",                                "/LineDance/LineDance/LetsLineBerichte/"),
-        g("Schrittfolgen „Spickzettel“",             "/LineDance/LineDance/SchrittfolgenSpickzettel/")
-      ]},
-      { titel: "Archiv", eintraege: [
-        g("Archiv Berichte",                         "/LineDance/ArchivLineDance/ArchivBerichte/"),
-        g("Archiv News",                             "/LineDance/ArchivLineDance/ArchivNews/")
-      ]}
-    ]
-  }
-];
-
-
-/* ========================================================== */
-/* Ab hier ist die Technik – normalerweise nichts ändern.      */
-/* ========================================================== */
-
-(function(){
-  var ICONS = {
-    abteilungen: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-    aktuelles:   '<path d="M5 4h11a2 2 0 0 1 2 2v13a1 1 0 0 0 1 1H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M18 8h2v11a1 1 0 0 1-1 1"/><path d="M8 8h6M8 12h6M8 16h4"/>',
-    termine:     '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-    kontakt:     '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
-    mitglied:    '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M19 8v6M16 11h6"/>'
-  };
-  var TABS = [
-    { id: "abteilungen", label: "Abteilungen" },
-    { id: "aktuelles",   label: "Aktuelles" },
-    { id: "termine",     label: "Termine" },
-    { id: "kontakt",     label: "Kontakt" },
-    { id: "mitglied",    label: "Mitglied werden" }
-  ];
-
-  var kacheln = document.getElementById("kacheln");
-  var inhalt  = document.getElementById("inhalt");
-  var fokusSetzen = false;   // Fokus nur nach Klicks verschieben, nicht beim ersten Laden
-
-  /* ---------- Hilfsfunktionen ---------- */
-  function h(tag, props, kids){
-    var e = document.createElement(tag);
-    for (var k in (props || {})){
-      if (k === "class") e.className = props[k];
-      else if (k === "text") e.textContent = props[k];
-      else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), props[k]);
-      else e.setAttribute(k, props[k]);
-    }
-    (kids || []).forEach(function(c){
-      if (c === null || c === undefined || c === false) return;
-      e.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
-    });
-    return e;
-  }
-  function svg(inner){
-    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    s.setAttribute("viewBox", "0 0 24 24");
-    s.setAttribute("aria-hidden", "true");
-    s.innerHTML = inner;
-    return s;
-  }
-  function slug(t){
-    return t.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss")
-            .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
-  }
-  function ext(text, pfad, cls){            // Link zur Homepage, öffnet im ganzen Fenster
-    return h("a", { "class": cls || "btn", href: BASIS + pfad, target: "_top", rel: "noopener", text: text });
-  }
-  function go(teile){
-    fokusSetzen = true;
-    var neu = "#" + teile.map(encodeURIComponent).join("/");
-    if (location.hash === neu) route(); else location.hash = neu;
-  }
-  function knopf(text, teile, cls){
-    return h("button", { type: "button", "class": cls || "btn", text: text, onclick: function(){ go(teile); } });
-  }
-  function titel(text){ return h("h2", { text: text }); }
-
-  function krumen(liste){                   // liste: [{text, teile}] – letztes Element = aktuelle Seite
-    var n = h("nav", { "class": "krumen", "aria-label": "Pfad" });
-    liste.forEach(function(k, i){
-      if (i > 0) n.appendChild(h("span", { "class": "trenner", "aria-hidden": "true", text: "›" }));
-      if (i === liste.length - 1) n.appendChild(h("span", { "aria-current": "page", text: k.text }));
-      else n.appendChild(knopf(k.text, k.teile, ""));
-    });
-    return n;
-  }
-  function karte(name, sub, teile){
-    return h("button", { type: "button", "class": "karte", onclick: function(){ go(teile); } }, [
-      h("span", {}, [ h("strong", { text: name }), sub ? h("small", { text: sub }) : null ]),
-      h("span", { "class": "pfeil", "aria-hidden": "true", text: "→" })
-    ]);
-  }
-
-  /* ---------- Bereiche ---------- */
-  function ansichtAbteilungen(p){
-    var abt = null, grp = null, i, j;
-    if (p[1]){
-      for (i = 0; i < ABTEILUNGEN.length; i++) if (slug(ABTEILUNGEN[i].name) === p[1]) abt = ABTEILUNGEN[i];
-    }
-    if (abt && p[2]){
-      abt.gruppen.forEach(function(k){ k.eintraege.forEach(function(e){ if (slug(e.name) === p[2]) grp = e; }); });
-    }
-    var wurzel = [{ text: "Abteilungen", teile: ["abteilungen"] }];
-
-    // Ebene 1: Abteilungen
-    if (!abt){
-      var raster = h("div", { "class": "karten gross" });
-      ABTEILUNGEN.forEach(function(a){ raster.appendChild(karte(a.name, a.kurz, ["abteilungen", slug(a.name)])); });
-      return [ titel("Abteilungen"), h("p", { "class": "lead", text: "Wähle deinen Sport – dann siehst du die Gruppen mit allen Informationen." }), raster ];
-    }
-
-    // Ebene 3: Gruppe
-    if (grp){
-      var out = [
-        krumen(wurzel.concat([{ text: abt.name, teile: ["abteilungen", slug(abt.name)] }, { text: grp.name }])),
-        titel(grp.name)
-      ];
-      var inf = grp.info;
-      if (inf){
-        if (inf.text) out.push(h("p", { "class": "lead", text: inf.text }));
-        var dl = h("dl", { "class": "info" });
-        function zeile(bez, inhalt){ dl.appendChild(h("div", {}, [ h("dt", { text: bez }), inhalt ])); }
-        if (inf.zeiten && inf.zeiten.length){
-          zeile("Wann", h("dd", {}, [ h("ul", {}, inf.zeiten.map(function(z){ return h("li", { text: z }); })) ]));
-        }
-        if (inf.ort)     zeile("Wo", h("dd", { text: inf.ort }));
-        if (inf.kontakt) zeile("Ansprechpartner", h("dd", { text: inf.kontakt }));
-        if (dl.children.length) out.push(dl);
-      } else {
-        out.push(h("p", { "class": "lead", text: "Alle Informationen zu „" + grp.name + "“ findest du auf der Seite der Gruppe." }));
-      }
-      out.push(h("div", { "class": "btns" }, [
-        ext("Alle Infos zu " + grp.name + " →", grp.pfad),
-        knopf("← Zurück zu " + abt.name, ["abteilungen", slug(abt.name)], "btn rand")
-      ]));
-      return out;
-    }
-
-    // Ebene 2: Gruppen einer Abteilung
-    var res = [
-      krumen(wurzel.concat([{ text: abt.name }])),
-      titel(abt.name),
-      h("p", { "class": "lead", text: abt.kurz })
-    ];
-    abt.gruppen.forEach(function(k){
-      if (k.titel) res.push(h("h3", { "class": "kat", text: k.titel }));
-      var r = h("div", { "class": "karten" });
-      k.eintraege.forEach(function(e){ r.appendChild(karte(e.name, "", ["abteilungen", slug(abt.name), slug(e.name)])); });
-      res.push(r);
-    });
-    res.push(h("div", { "class": "btns" }, [ ext("Zur Abteilungsseite →", abt.pfad, "btn rand") ]));
-    return res;
-  }
-
-  function ansichtAktuelles(){
-    var liste = h("ul", { "class": "meldungen" });
-    NEWS.forEach(function(n){
-      liste.appendChild(h("li", {}, [
-        h("a", { href: BASIS + n.pfad, target: "_top", rel: "noopener" }, [
-          h("span", {}, [ n.datum ? h("small", { text: n.datum }) : null, n.titel ]),
-          h("span", { "class": "pfeil", "aria-hidden": "true", text: "→" })
-        ])
-      ]));
-    });
-    return [
-      titel("Aktuelles"),
-      h("p", { "class": "lead", text: "Neuigkeiten aus dem Verein und den Abteilungen." }),
-      liste,
-      h("div", { "class": "btns" }, [ ext("Alle Meldungen aus den Abteilungen →", SEITEN.alleMeldungen, "btn rand") ])
-    ];
-  }
-
-  function ansichtTermine(){
-    var out = [ titel("Termine"), h("p", { "class": "lead", text: "Spiele, Kurse und Veranstaltungen aller Abteilungen." }) ];
-    if (TERMINE_URL){
-      out.push(h("iframe", { "class": "termine-frame", src: TERMINE_URL, title: "Terminkalender des TSV Simmozheim", loading: "lazy" }));
-    }
-    out.push(h("div", { "class": "btns" }, [ ext("Veranstaltungen & Hallenbelegung →", SEITEN.veranstaltungen, "btn rand") ]));
-    return out;
-  }
-
-  function ansichtKontakt(){
-    var boxen = h("div", { "class": "boxen" });
-    boxen.appendChild(h("div", { "class": "box" }, [
-      h("h3", { text: "Adresse" }),
-      h("address", {}, [ KONTAKT.name, h("br"), KONTAKT.strasse, h("br"), KONTAKT.ort ])
-    ]));
-    if (KONTAKT.telefon || KONTAKT.email){
-      var p = h("p");
-      if (KONTAKT.telefon) p.appendChild(document.createTextNode("Telefon: " + KONTAKT.telefon));
-      if (KONTAKT.telefon && KONTAKT.email) p.appendChild(h("br"));
-      if (KONTAKT.email){
-        p.appendChild(document.createTextNode("E-Mail: "));
-        p.appendChild(h("a", { href: "mailto:" + KONTAKT.email, text: KONTAKT.email }));
-      }
-      boxen.appendChild(h("div", { "class": "box" }, [ h("h3", { text: "Telefon & E-Mail" }), p ]));
-    }
-    boxen.appendChild(h("div", { "class": "box" }, [
-      h("h3", { text: "Ansprechpartner" }),
-      h("p", { text: "Vorstand, Abteilungsleiter und Übungsleiter findest du übersichtlich auf einer Seite." }),
-      h("p", { style: "margin-top:10px" }, [ ext("Zu den Ansprechpartnern →", SEITEN.ansprechpartner, "") ])
-    ]));
-    return [ titel("So erreichst du uns"), h("p", { "class": "lead", text: "Wir freuen uns über deine Nachricht." }), boxen ];
-  }
-
-  function ansichtMitglied(){
-    return [
-      titel("Mitglied werden"),
-      h("p", { "class": "lead", text: "Probiere unsere Angebote unverbindlich aus – wir freuen uns auf dich." }),
-      h("ul", { "class": "liste" }, [
-        h("li", { text: "Für Kinder, Jugendliche und Erwachsene" }),
-        h("li", { text: "Qualifizierte Übungsleiterinnen und Übungsleiter" }),
-        h("li", { text: "Gemeinschaft im Verein vor Ort" })
-      ]),
-      h("div", { "class": "btns" }, [
-        ext("Beitrittserklärung", SEITEN.beitritt),
-        ext("Beiträge", SEITEN.beitraege, "btn rand"),
-        knopf("Fragen? Kontakt", ["kontakt"], "btn rand")
-      ])
-    ];
-  }
-
-  var ANSICHTEN = {
-    abteilungen: ansichtAbteilungen, aktuelles: ansichtAktuelles, termine: ansichtTermine,
-    kontakt: ansichtKontakt, mitglied: ansichtMitglied
-  };
-
-  /* ---------- Kacheln aufbauen ---------- */
-  TABS.forEach(function(t){
-    kacheln.appendChild(h("button", { type: "button", "class": "tile", "data-tab": t.id, onclick: function(){ go([t.id]); } }, [
-      svg(ICONS[t.id]), h("span", { text: t.label })
-    ]));
-  });
-
-  /* ---------- Anzeige ---------- */
-  function route(){
-    var roh = location.hash.replace(/^#\/?/, "");
-    var p = roh ? roh.split("/").map(function(s){ try { return decodeURIComponent(s); } catch (e) { return s; } }) : [];
-    var tab = ANSICHTEN[p[0]] ? p[0] : "abteilungen";
-    if (tab !== p[0]) p = [tab];
-
-    Array.prototype.forEach.call(kacheln.children, function(b){
-      if (b.getAttribute("data-tab") === tab) b.setAttribute("aria-current", "true");
-      else b.removeAttribute("aria-current");
-    });
-
-    inhalt.innerHTML = "";
-    ANSICHTEN[tab](p).forEach(function(n){ inhalt.appendChild(n); });
-
-    if (fokusSetzen){
-      var ue = inhalt.querySelector("h2");
-      if (ue){ ue.setAttribute("tabindex", "-1"); ue.focus({ preventScroll: true }); }
-      fokusSetzen = false;
-    }
-  }
-  window.addEventListener("hashchange", route);
-  route();
-})();
-</script>
 </body>
 </html>
