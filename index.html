@@ -64,6 +64,14 @@
 .tsv-sh .tsv-kontakt{grid-template-columns:1fr;gap:2px}
 .tsv-sh ul.tsv-karten{grid-template-columns:1fr}
 }
+
+.tsv-sh .tsv-ktabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tsv-sh .tsv-ktabs label{display:inline-block;padding:8px 16px;border:1px solid #4460af;border-radius:999px;background:#f3f6fc;color:#2f4687;font-weight:bold;cursor:pointer}
+.tsv-sh .tsv-ktabs label:hover{background:#e8edf8}
+#tsv-k-1:checked ~ .tsv-ktabs label[for="tsv-k-1"],#tsv-k-2:checked ~ .tsv-ktabs label[for="tsv-k-2"],#tsv-k-3:checked ~ .tsv-ktabs label[for="tsv-k-3"]{background:#4460af;color:#ffffff}
+#tsv-k-1:focus ~ .tsv-ktabs label[for="tsv-k-1"],#tsv-k-2:focus ~ .tsv-ktabs label[for="tsv-k-2"],#tsv-k-3:focus ~ .tsv-ktabs label[for="tsv-k-3"]{outline:3px solid #1f2937;outline-offset:2px}
+.tsv-sh .tsv-kalw{display:none}
+#tsv-k-1:checked ~ .tsv-kals .tsv-kalw1,#tsv-k-2:checked ~ .tsv-kals .tsv-kalw2,#tsv-k-3:checked ~ .tsv-kals .tsv-kalw3{display:block}
 .tsv-sh iframe.tsv-kal{display:block;width:100%;height:620px;border:1px solid #c3cde6;border-radius:14px;background:#ffffff;margin:0 0 .8em}
 @media (max-width:760px){.tsv-sh iframe.tsv-kal{height:560px}}
 </style>
@@ -160,9 +168,24 @@
 
 <div class="tsv-p tsv-p3">
 <h2>Termine</h2>
-<p class="tsv-sub">Alle Termine des Vereins, wahlweise als Woche, Liste oder Monat.</p>
-<iframe class="tsv-kal" src="https://westfale1961.github.io/vereinsheim/" title="Vereinskalender" loading="lazy"></iframe>
-<a class="tsv-knopf tsv-zwei" href="https://westfale1961.github.io/vereinsheim/" target="_blank" rel="noopener">Kalender im eigenen Fenster öffnen</a>
+<p class="tsv-sub">Veranstaltungen und Belegung der Sportstätten: Kalender auswählen.</p>
+<fieldset>
+<legend class="tsv-vh">Kalender auswählen</legend>
+<input class="tsv-r" type="radio" name="tsv-k-wahl" id="tsv-k-1" checked>
+<input class="tsv-r" type="radio" name="tsv-k-wahl" id="tsv-k-2">
+<input class="tsv-r" type="radio" name="tsv-k-wahl" id="tsv-k-3">
+<div class="tsv-ktabs">
+<label for="tsv-k-1">Vereinsheim</label>
+<label for="tsv-k-2">Geißberghalle</label>
+<label for="tsv-k-3">Schulturnhalle</label>
+</div>
+<div class="tsv-kals">
+<div class="tsv-kalw tsv-kalw1"><iframe class="tsv-kal" src="https://westfale1961.github.io/vereinsheim/" title="Kalender Vereinsheim" loading="lazy"></iframe></div>
+<div class="tsv-kalw tsv-kalw2"><iframe class="tsv-kal" src="https://westfale1961.github.io/geisberghalle/" title="Kalender Geißberghalle" loading="lazy"></iframe></div>
+<div class="tsv-kalw tsv-kalw3"><iframe class="tsv-kal" src="https://westfale1961.github.io/schulturnh/" title="Kalender Schulturnhalle" loading="lazy"></iframe></div>
+</div>
+</fieldset>
+<a class="tsv-knopf" href="https://tsv-simmozheim.de/Veranstaltungen/VeranstaltungenundBelegungderSportstaetten/">Veranstaltungen und Hallenbelegung</a>
 <a class="tsv-knopf tsv-zwei" href="https://tsv-simmozheim.de/Tennis/TermineWissenenswertes/">Tennis: Termine und Wissenswertes</a>
 </div>
 
@@ -170,9 +193,9 @@
 <h2>Kontakt</h2>
 <p class="tsv-sub">So erreichst du den Verein.</p>
 <div class="tsv-kontakt">
-<b>Präsident</b><span>Jörg Uwe Koske</span>
-<b>E-Mail</b><span><a href="mailto:praesident@tsv-simmozheim.de">praesident@tsv-simmozheim.de</a></span>
-<b>Telefon</b><span><a href="tel:+4970338933">07033 / 8933</a></span>
+<b>Geschäftsstelle</b><span>TSV Simmozheim 1906 e.V.</span>
+<b>E-Mail</b><span><a href="mailto:Geschaeftsstelle@tsv-simmozheim.de">Geschaeftsstelle@tsv-simmozheim.de</a></span>
+<b>Telefon</b><span><a href="tel:+4970334739939">07033 4739939</a></span>
 </div>
 <ul class="tsv-chips" style="padding:0">
 <li><a href="https://tsv-simmozheim.de/Hauptverein/AllgemeineInfos/Organisation/">Vorstand und Abteilungsleitungen</a></li>
