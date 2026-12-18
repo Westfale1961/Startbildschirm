@@ -2,27 +2,65 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>App – Mitglieder</title>
 <style>
-html,body{margin:0;height:100%;background:#000;font-family:Arial,Helvetica,sans-serif}
-.wrap{position:relative;width:100%;height:100%}
-video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
-.end{display:none;position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(10,30,70,.95);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:16px}
+html,body{margin:0;height:100%;background:transparent;font-family:Arial,Helvetica,sans-serif}
+.stage{height:100%;display:flex;align-items:center;justify-content:center}
+.player{--bar:56px;box-sizing:border-box;width:min(100%,calc((100vh - var(--bar))*16/9));border-radius:8px;overflow:hidden;background:#fff}
+.screen{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer}
+video{display:block;width:100%;height:100%;background:#000}
+.big{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border:0;border-radius:50%;background:#1F4E9B;cursor:pointer;display:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.big svg{width:38px;height:38px;fill:#fff;margin-left:6px}
+.start .big{display:block}
+.bar{height:var(--bar);box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 14px;background:#eef1f8}
+.ic{width:40px;height:40px;flex:none;border:0;border-radius:10px;background:#1F4E9B;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ic:hover{background:#173a75}
+.ic svg{width:20px;height:20px;fill:#fff}
+.ic:focus-visible,.big:focus-visible,.btn:focus-visible,#seek:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
+.pa{display:none}.playing .pl{display:none}.playing .pa{display:block}
+#seek{flex:1;min-width:60px;height:8px;-webkit-appearance:none;appearance:none;border-radius:4px;background:#c9d2e8;cursor:pointer;margin:0}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#1F4E9B;border:2px solid #fff}
+#seek::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#1F4E9B;border:2px solid #fff}
+#tm{flex:none;font-size:15px;color:#1c2a44;min-width:88px;text-align:right}
+.end{display:none;position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(32,50,105,.96);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:16px;cursor:default}
 .end.show{display:flex}
 .end h2{margin:0;font-size:clamp(18px,3.4vw,32px)}
 .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .btn{font:700 clamp(14px,2.3vw,20px) Arial,sans-serif;padding:.75em 1.4em;border-radius:10px;border:2px solid #fff;background:#fff;color:#1F4E9B;text-decoration:none;cursor:pointer}
 .btn.sec{background:transparent;color:#fff}
-.btn:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.player:fullscreen{width:100%;height:100%;border:0;border-radius:0;background:#000;display:flex;flex-direction:column;justify-content:center}
+.player:fullscreen .screen{aspect-ratio:auto;flex:1;min-height:0}
+.player:-webkit-full-screen{width:100%;height:100%;border:0;border-radius:0;background:#000;display:flex;flex-direction:column;justify-content:center}
+.player:-webkit-full-screen .screen{aspect-ratio:auto;flex:1;min-height:0}
 </style></head><body>
-<div class="wrap">
-<video id="v" controls playsinline preload="metadata" poster="videos/app-mitglieder.jpg"><source src="videos/app-mitglieder.mp4" type="video/mp4">Dein Browser kann dieses Video nicht abspielen.</video>
+<div class="stage"><div class="player start" id="pl">
+<div class="screen" id="sc">
+<video id="v" playsinline preload="metadata" poster="videos/app-mitglieder.jpg"><source src="videos/app-mitglieder.mp4" type="video/mp4">Dein Browser kann dieses Video nicht abspielen.</video>
+<button class="big" id="big" type="button" aria-label="Video abspielen"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
 <div class="end" id="end"><h2>Ende dieses Abschnitts</h2>
 <div class="btns"><a class="btn" id="back" target="_top" rel="noopener" style="display:none">Zurück zum Hauptmenü</a><button class="btn sec" id="again" type="button">Nochmal ansehen</button></div></div>
 </div>
+<div class="bar">
+<button class="ic" id="pp" type="button" aria-label="Abspielen oder anhalten"><svg class="pl" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position im Video">
+<span id="tm">0:00 / 0:00</span>
+<button class="ic" id="fs" type="button" aria-label="Vollbild"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
+</div></div></div>
 <script src="config.js"></script>
 <script>
-var v=document.getElementById('v'),e=document.getElementById('end'),b=document.getElementById('back');
+var v=document.getElementById('v'),pl=document.getElementById('pl'),e=document.getElementById('end'),b=document.getElementById('back'),sk=document.getElementById('seek'),tm=document.getElementById('tm'),fs=document.getElementById('fs');
+function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+function toggle(){if(v.paused||v.ended){v.play();}else{v.pause();}}
+function upd(){var p=v.duration?v.currentTime/v.duration*100:0;sk.value=p*10;sk.style.background='linear-gradient(to right,#1F4E9B '+p+'%,#c9d2e8 '+p+'%)';tm.textContent=fmt(v.currentTime)+' / '+fmt(v.duration);}
 if(window.HAUPTMENUE_URL){b.href=window.HAUPTMENUE_URL;b.style.display='';}
-v.addEventListener('ended',function(){e.classList.add('show');(b.style.display===''?b:document.getElementById('again')).focus();});
-['play','seeking'].forEach(function(n){v.addEventListener(n,function(){e.classList.remove('show');});});
-document.getElementById('again').addEventListener('click',function(){e.classList.remove('show');v.currentTime=0;v.play();});
+document.getElementById('pp').onclick=toggle;document.getElementById('big').onclick=toggle;document.getElementById('sc').onclick=function(ev){if(!e.contains(ev.target))toggle();};
+v.addEventListener('play',function(){pl.classList.add('playing');pl.classList.remove('start');e.classList.remove('show');});
+v.addEventListener('pause',function(){pl.classList.remove('playing');});
+v.addEventListener('timeupdate',upd);v.addEventListener('loadedmetadata',upd);
+v.addEventListener('seeking',function(){e.classList.remove('show');});
+v.addEventListener('ended',function(){pl.classList.remove('playing');e.classList.add('show');(b.style.display===''?b:document.getElementById('again')).focus();});
+sk.addEventListener('input',function(){if(v.duration)v.currentTime=sk.value/1000*v.duration;});
+document.getElementById('again').onclick=function(){e.classList.remove('show');v.currentTime=0;v.play();};
+document.addEventListener('keydown',function(ev){if(ev.code==='Space'&&ev.target.tagName!=='BUTTON'&&ev.target.tagName!=='A'){ev.preventDefault();toggle();}});
+if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled||v.webkitEnterFullscreen)){fs.style.display='none';}
+fs.onclick=function(){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);}else if(pl.requestFullscreen){pl.requestFullscreen();}else if(pl.webkitRequestFullscreen){pl.webkitRequestFullscreen();}else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();}};
+upd();
 </script></body></html>
