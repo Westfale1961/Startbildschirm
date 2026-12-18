@@ -1,0 +1,30 @@
+ERKLAERVIDEOS MITGLIEDERBEREICH - EINBINDEN
+
+1) Auf GitHub hochladen
+   - Den ganzen Ordner "erklaervideos" in dein GitHub-Pages-Repository legen
+     (Add file > Upload files, Inhalt des Ordners hineinziehen, Commit).
+   - Nach 1-2 Minuten sind die Seiten erreichbar unter:
+     https://DEINNAME.github.io/REPOSITORY/erklaervideos/index.html   (Testseite fuer die Tester)
+     https://DEINNAME.github.io/REPOSITORY/erklaervideos/app-chat.html (ein einzelner Block)
+
+2) Hauptmenue-Adresse eintragen (fuer den Button "Zurueck zum Hauptmenue" am Videoende)
+   - Datei config.js oeffnen, in der letzten Zeile die Adresse deiner Kachelseite eintragen, z. B.
+     window.HAUPTMENUE_URL = "https://www.deine-homepage.de/erklaervideos";
+   - Solange nichts eingetragen ist, erscheint am Ende nur "Nochmal ansehen".
+
+3) In IntelliWebs
+   - Pro Block eine Seite anlegen, darauf ein iFrame-Element mit der Adresse des Blocks:
+       app-einfuehrung.html            App - Einfuehrung
+       app-menue.html                  App - Menue
+       app-chat.html                   App - Chat
+       app-planung.html                App - Planung
+       app-mitglieder.html             App - Mitglieder
+       app-meine-daten.html            App - Meine Daten
+       desktop-start-meine-daten.html  Desktop - Start und Meine Daten
+   - Breite 100 %, Hoehe passend zum Seitenverhaeltnis 16:9 (z. B. 560 px bei ca. 1000 px Breite).
+     Das Video passt sich der Flaeche an. Wenn das iFrame-Element eine Option "Vollbild erlauben" hat, einschalten.
+   - Die Kacheln auf diese Seiten verlinken.
+
+4) Ein Video austauschen
+   - Neue Datei unter gleichem Namen in den Ordner "videos" hochladen (z. B. app-chat.mp4); die Seiten bleiben gleich.
+   - Neue Blöcke: Seite wie app-chat.html kopieren und den Namen im Text ersetzen.
